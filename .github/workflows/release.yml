@@ -1,0 +1,96 @@
+name: release
+
+on:
+  workflow_dispatch:
+    inputs:
+      key:
+        description: "插件 key（plugins/<key>）"
+        required: true
+        type: string
+      version:
+        description: "版本，必须与 plugins/<key>/plugin.yaml 的 version 一致"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      KEY: ${{ inputs.key }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.25.x"
+          cache: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build plugin from source
+        run: |
+          set -euo pipefail
+          dir="plugins/$KEY"
+          test -f "$dir/plugin.yaml" || { echo "缺少 $dir/plugin.yaml"; exit 1; }
+          test -x "$dir/src/build.sh" || { echo "缺少可执行的 $dir/src/build.sh。本工作流只构建带构建脚本的社区插件；官方插件由维护者从主仓库构建后发布。"; exit 1; }
+          out="build/$KEY"
+          rm -rf "$out" && mkdir -p "$out"
+          bash "$dir/src/build.sh" "$PWD/$out"
+          test -f "$out/bin/plugin" || { echo "build.sh 未产出 $out/bin/plugin"; exit 1; }
+          if [ -d "$dir/ui" ]; then cp -r "$dir/ui" "$out/ui"; fi
+          cp "$dir/plugin.yaml" "$out/plugin.yaml"
+          want=$(grep '^version:' "$dir/plugin.yaml" | awk '{print $2}' | tr -d ' \r')
+          test "$want" = "$VERSION" || { echo "输入版本 $VERSION 与 plugin.yaml 的 $want 不一致"; exit 1; }
+
+      - name: Pack and sign (.swpkg)
+        env:
+          PLUGIN_SIGNING_KEY: ${{ secrets.PLUGIN_SIGNING_KEY }}
+          PLUGIN_SIGNING_PUBKEY: ${{ vars.PLUGIN_SIGNING_PUBKEY }}
+        run: |
+          set -euo pipefail
+          test -n "$PLUGIN_SIGNING_KEY" || { echo "缺少仓库 secret PLUGIN_SIGNING_KEY"; exit 1; }
+          (cd tools/swpack && go build -o /tmp/swpack .)
+          mkdir -p dist
+          pkg="dist/$KEY-$VERSION.swpkg"
+          /tmp/swpack pack --dir "build/$KEY" --key "$PLUGIN_SIGNING_KEY" --out "$pkg"
+          if [ -n "$PLUGIN_SIGNING_PUBKEY" ]; then /tmp/swpack verify --pub "$PLUGIN_SIGNING_PUBKEY" --pkg "$pkg"; fi
+
+      - name: Create GitHub Release and upload package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="$KEY-v$VERSION"
+          pkg="dist/$KEY-$VERSION.swpkg"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "$pkg" --clobber
+          else
+            gh release create "$tag" "$pkg" --title "$KEY v$VERSION" --notes "由 release 工作流构建并以市场密钥签名：$KEY $VERSION"
+          fi
+
+      - name: Update release record and registry index
+        run: |
+          set -euo pipefail
+          python3 scripts/publish.py --key "$KEY" --pkg "dist/$KEY-$VERSION.swpkg"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "releases/$KEY.json" registry/index.json
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "release($KEY): v$VERSION"
+          git push origin HEAD:main
+
+      - name: Sync mirror to funnyai.cloud
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+          DEPLOY_DIR: ${{ vars.DEPLOY_DIR }}
+        run: |
+          set -euo pipefail
+          if [ -z "$DEPLOY_SSH_KEY" ] || [ -z "$DEPLOY_HOST" ]; then echo "mirror secrets 未配置，跳过镜像同步"; exit 0; fi
+          printf '%s\n' "$DEPLOY_SSH_KEY" > /tmp/deploy_key && chmod 600 /tmp/deploy_key
+          DEPLOY_KEY=/tmp/deploy_key bash scripts/deploy_mirror.sh dist

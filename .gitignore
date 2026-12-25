@@ -1,0 +1,9 @@
+# build / dist
+dist/
+build/
+__pycache__/
+*.pyc
+
+# editor / OS
+.DS_Store
+Thumbs.db

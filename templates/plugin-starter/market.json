@@ -1,0 +1,17 @@
+{
+  "key": "hello-plugin",
+  "author": "你的名字",
+  "author_url": "https://github.com/your-name",
+  "category": "other",
+  "tags": ["模板", "示例"],
+  "license": "Apache-2.0",
+  "official": false,
+  "kernel_min": "1.0.0",
+  "source": "https://github.com/DionysusLabs-AI/superwork-plugins/tree/main/templates/plugin-starter",
+  "features": [
+    "/healthz 健康检查与 /manifest 自描述",
+    "校验 X-SuperWork-Context（HS256 JWT）后返回调用者上下文",
+    "最小前端页面，由内核同源托管"
+  ],
+  "screenshots": []
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://funnyai.cloud/plugins/schema/market.schema.json",
+  "title": "SuperWork 插件市场元数据（plugins/<key>/market.json）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["key", "author", "category", "license"],
+  "properties": {
+    "key": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{1,40}$",
+      "description": "插件 key，必须与目录名、plugin.yaml 的 key 一致"
+    },
+    "author": { "type": "string", "minLength": 1, "maxLength": 60 },
+    "author_url": { "type": "string", "format": "uri", "pattern": "^https?://" },
+    "category": {
+      "type": "string",
+      "enum": ["business", "tool", "data", "integration", "other"],
+      "description": "business 业务场景 / tool 工具增强 / data 数据与知识 / integration 集成与连接 / other 其他"
+    },
+    "tags": {
+      "type": "array",
+      "maxItems": 6,
+      "items": { "type": "string", "minLength": 1, "maxLength": 16 }
+    },
+    "license": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "official": { "type": "boolean", "default": false },
+    "kernel_min": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "建议的最低 SuperWork 内核版本（仅作展示，daemon 暂不强制校验）"
+    },
+    "homepage": { "type": "string", "pattern": "^https?://" },
+    "source": { "type": "string", "pattern": "^https?://" },
+    "features": {
+      "type": "array",
+      "maxItems": 5,
+      "items": { "type": "string", "minLength": 1, "maxLength": 80 }
+    },
+    "screenshots": {
+      "type": "array",
+      "maxItems": 3,
+      "items": { "type": "string", "pattern": "^https?://" }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "contract-review",
+  "author": "酒神实验室",
+  "author_url": "https://github.com/DionysusLabs-AI",
+  "category": "business",
+  "tags": ["合同", "法务", "文档审查"],
+  "license": "Apache-2.0",
+  "official": true,
+  "kernel_min": "1.0.0",
+  "homepage": "https://github.com/DionysusLabs-AI/superwork",
+  "source": "https://github.com/DionysusLabs-AI/superwork/tree/master/plugins/contract-review",
+  "features": [
+    "9 个维度并行审查，逐项给出风险等级与问题说明",
+    "审查意见锚定合同原文，证据可定位复核",
+    "逐项处置（采纳 / 修改后采纳 / 驳回），导出 Word 审查报告"
+  ],
+  "screenshots": ["https://funnyai.cloud/assets/img/contract.webp"]
+}

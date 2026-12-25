@@ -1,0 +1,13 @@
+{
+  "key": "contract-review",
+  "releases": [
+    {
+      "version": "1.0.0",
+      "file": "contract-review-1.0.0.swpkg",
+      "size": 4056063,
+      "sha256": "1b02a6fcabb764eff35df538ea354c2b753dc741e25c40aa15fd7dc531b97ccf",
+      "published_at": "2026-12-25T02:09:37Z",
+      "release_tag": "contract-review-v1.0.0"
+    }
+  ]
+}

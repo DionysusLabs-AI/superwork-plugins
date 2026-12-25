@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>示例插件</title>
+<style>
+  body { margin: 0; font: 15px/1.6 system-ui, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; color: #1b2027; background: #f7f7f4; }
+  main { max-width: 640px; margin: 40px auto; padding: 0 20px; }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  p { color: #59626f; margin: 0 0 16px; }
+  button { padding: 9px 16px; border: 0; border-radius: 8px; background: #1f6feb; color: #fff; font-size: 14px; cursor: pointer; }
+  pre { margin-top: 16px; padding: 14px; background: #fff; border: 1px solid #e4e2dc; border-radius: 10px; overflow: auto; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>示例插件</h1>
+  <p>这是插件模板自带的页面，由内核同源托管。点下面按钮调用 <code>/api/ping</code>。</p>
+  <button id="ping" type="button">调用 /api/ping</button>
+  <pre id="out">尚未调用</pre>
+</main>
+<script>
+  document.getElementById('ping').addEventListener('click', async () => {
+    const out = document.getElementById('out');
+    out.textContent = '请求中…';
+    try {
+      const res = await fetch('/api/v1/plugins/hello-plugin/api/ping?msg=hi');
+      out.textContent = res.status + ' ' + JSON.stringify(await res.json(), null, 2);
+    } catch (err) {
+      out.textContent = '请求失败: ' + err;
+    }
+  });
+</script>
+</body>
+</html>

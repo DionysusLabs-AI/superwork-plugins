@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "updated_at": "2026-12-25T02:09:38Z",
+  "repo": "https://github.com/DionysusLabs-AI/superwork-plugins",
+  "homepage": "https://funnyai.cloud/plugins/",
+  "signing": {
+    "algorithm": "ed25519",
+    "pubkey": "VpQPj5n/vdNQHx/xJRA1EAVeCX2Kb+Y99bHyI3HAb3c="
+  },
+  "plugins": [
+    {
+      "key": "bidding",
+      "title": "招投标审核",
+      "description": "按项目/标段管理招标与投标文件，逐项审查合规性与响应性，清标评分由代码确定性复算并导出报告。",
+      "version": "1.0.0",
+      "author": "酒神实验室",
+      "author_url": "https://github.com/DionysusLabs-AI",
+      "official": true,
+      "category": "business",
+      "tags": [
+        "招投标",
+        "清标",
+        "评分",
+        "Excel"
+      ],
+      "license": "Apache-2.0",
+      "kernel_min": "1.0.0",
+      "features": [
+        "按项目 / 标段管理招标与投标文件",
+        "招标 7 维度、投标 5 维度逐项审查",
+        "清标评分由代码确定性复算，结果可追溯并导出 Excel"
+      ],
+      "screenshots": [
+        "https://funnyai.cloud/assets/img/bidding-pricing.webp"
+      ],
+      "homepage": "https://github.com/DionysusLabs-AI/superwork",
+      "source": "https://github.com/DionysusLabs-AI/superwork/tree/master/plugins/bidding",
+      "permissions": [
+        "llm.chat",
+        "doc.parse",
+        "doc.render",
+        "storage",
+        "audit"
+      ],
+      "package": {
+        "filename": "bidding-1.0.0.swpkg",
+        "size": 4092131,
+        "sha256": "981e32996668049dd542504b39c4329c3d5b5f1dfe5689db8ed79e315a4d2681",
+        "released_at": "2026-12-25T02:09:38Z",
+        "url": "https://github.com/DionysusLabs-AI/superwork-plugins/releases/download/bidding-v1.0.0/bidding-1.0.0.swpkg",
+        "mirror_url": "https://funnyai.cloud/plugins/pkgs/bidding-1.0.0.swpkg"
+      }
+    },
+    {
+      "key": "contract-review",
+      "title": "合同审查",
+      "description": "上传合同，按法律法规、公司制度与范本逐项审查并定位原文，支持逐项处置与导出 Word 报告。",
+      "version": "1.0.0",
+      "author": "酒神实验室",
+      "author_url": "https://github.com/DionysusLabs-AI",
+      "official": true,
+      "category": "business",
+      "tags": [
+        "合同",
+        "法务",
+        "文档审查"
+      ],
+      "license": "Apache-2.0",
+      "kernel_min": "1.0.0",
+      "features": [
+        "9 个维度并行审查，逐项给出风险等级与问题说明",
+        "审查意见锚定合同原文，证据可定位复核",
+        "逐项处置（采纳 / 修改后采纳 / 驳回），导出 Word 审查报告"
+      ],
+      "screenshots": [
+        "https://funnyai.cloud/assets/img/contract.webp"
+      ],
+      "homepage": "https://github.com/DionysusLabs-AI/superwork",
+      "source": "https://github.com/DionysusLabs-AI/superwork/tree/master/plugins/contract-review",
+      "permissions": [
+        "llm.chat",
+        "doc.parse",
+        "doc.render",
+        "storage",
+        "audit"
+      ],
+      "package": {
+        "filename": "contract-review-1.0.0.swpkg",
+        "size": 4056063,
+        "sha256": "1b02a6fcabb764eff35df538ea354c2b753dc741e25c40aa15fd7dc531b97ccf",
+        "released_at": "2026-12-25T02:09:37Z",
+        "url": "https://github.com/DionysusLabs-AI/superwork-plugins/releases/download/contract-review-v1.0.0/contract-review-1.0.0.swpkg",
+        "mirror_url": "https://funnyai.cloud/plugins/pkgs/contract-review-1.0.0.swpkg"
+      }
+    }
+  ]
+}

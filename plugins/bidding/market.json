@@ -1,0 +1,18 @@
+{
+  "key": "bidding",
+  "author": "酒神实验室",
+  "author_url": "https://github.com/DionysusLabs-AI",
+  "category": "business",
+  "tags": ["招投标", "清标", "评分", "Excel"],
+  "license": "Apache-2.0",
+  "official": true,
+  "kernel_min": "1.0.0",
+  "homepage": "https://github.com/DionysusLabs-AI/superwork",
+  "source": "https://github.com/DionysusLabs-AI/superwork/tree/master/plugins/bidding",
+  "features": [
+    "按项目 / 标段管理招标与投标文件",
+    "招标 7 维度、投标 5 维度逐项审查",
+    "清标评分由代码确定性复算，结果可追溯并导出 Excel"
+  ],
+  "screenshots": ["https://funnyai.cloud/assets/img/bidding-pricing.webp"]
+}

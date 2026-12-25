@@ -1,0 +1,13 @@
+{
+  "key": "bidding",
+  "releases": [
+    {
+      "version": "1.0.0",
+      "file": "bidding-1.0.0.swpkg",
+      "size": 4092131,
+      "sha256": "981e32996668049dd542504b39c4329c3d5b5f1dfe5689db8ed79e315a4d2681",
+      "published_at": "2026-12-25T02:09:38Z",
+      "release_tag": "bidding-v1.0.0"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+key: hello-plugin
+version: 0.1.0
+title: 示例插件
+description: SuperWork 插件模板：演示 /healthz、/manifest、/ui 与受上下文校验保护的 API，复制本目录即可开始写自己的插件。
+entrypoint: bin/plugin
+ui: ui
+permissions:
+  - storage
