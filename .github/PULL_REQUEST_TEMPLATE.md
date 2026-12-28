@@ -10,3 +10,4 @@
 - [ ] 本地跑过 `python3 scripts/build_registry.py --check` 并通过
 - [ ] 源码可用 `src/build.sh <out>` 构建出 `bin/plugin`（或已说明为何不能）
 - [ ] 许可证明确，且与 Apache-2.0 兼容
+- [ ] 没有硬编码凭证；若插件需要客户的外部凭证（插件配置项），已在 README 列明字段、外部域名与存放方式

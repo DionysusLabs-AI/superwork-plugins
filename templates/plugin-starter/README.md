@@ -2,6 +2,8 @@
 
 最小可运行的 SuperWork 插件：单文件 Go（只用标准库）+ 一个静态页面。复制整个目录到 `plugins/<你的key>/` 后改名即可开始。
 
+**你不需要任何安装包签名密钥或运行时令牌**：提交 PR 即可，维护者会用市场签名密钥打包签名。`PLUGIN_TOKEN`、`DATABASE_URL`、`KERNEL_SDK_URL` 都由 `plugin-daemon` 启动时自动注入。若插件要连外部系统、需要客户填自己的凭证（插件配置项），见 `CONTRIBUTING.md` 的「插件配置项（业务凭证）」。
+
 ```
 plugin-starter/
   plugin.yaml      运行时清单（key / version / title / description / entrypoint / ui / permissions）

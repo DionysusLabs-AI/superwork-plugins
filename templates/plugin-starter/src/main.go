@@ -5,7 +5,7 @@
 //	PLUGIN_PORT / PLUGIN_HOST   监听地址（127.0.0.1 + 随机端口）
 //	PLUGIN_KEY/TITLE/DESC/VERSION  清单信息，与 plugin.yaml 对应
 //	PLUGIN_UI_DIR               前端静态目录（经 /ui/ 暴露）
-//	PLUGIN_TOKEN                上下文 JWT 的 HS256 密钥（aud = plugin:<key>）
+//	PLUGIN_TOKEN                运行时令牌：校验上下文 JWT 的 HS256 签名（aud = plugin:<key>）
 //	KERNEL_SDK_URL              内核 SDK 入口（模型、文档、存储、审计等，见主仓库插件方案文档）
 //	DATABASE_URL                插件自有数据库连接串（插件自己负责 schema 与迁移）
 //
